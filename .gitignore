@@ -9,9 +9,8 @@ env/
 # OCR temp files (created if app is interrupted mid-run)
 *.ocr_tmp.pdf
 
-# Test folders — kept locally, not tracked in git
-test_docs/
-test_docs_ORIGINAL/
+# Test data — kept locally, not tracked in git
+_tests/
 
 # macOS
 .DS_Store
