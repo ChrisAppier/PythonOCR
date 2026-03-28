@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+.venv/
+env/
+
+# OCR temp files (created if app is interrupted mid-run)
+*.ocr_tmp.pdf
+
+# Test folders — kept locally, not tracked in git
+test_docs/
+test_docs_ORIGINAL/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini

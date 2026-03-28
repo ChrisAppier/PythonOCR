@@ -1,0 +1,65 @@
+Bulk PDF OCR — Windows Setup Guide
+=====================================
+
+Prerequisites
+-------------
+- Miniconda installed (https://docs.conda.io/en/latest/miniconda.html)
+- Python 3.9 or later (comes with Miniconda)
+
+
+Step 1 — Create a conda environment (recommended)
+--------------------------------------------------
+Open Anaconda Prompt (or any terminal with conda activated) and run:
+
+    conda create -n pdfocr python=3.11
+    conda activate pdfocr
+
+
+Step 2 — Install Tesseract via conda-forge
+------------------------------------------
+    conda install -c conda-forge tesseract
+
+This installs the Tesseract OCR binary and its English language data
+without requiring a system-level installer.
+
+To add additional OCR languages (e.g. Spanish, French):
+    conda install -c conda-forge tesseract-lang
+
+Or install specific language packs only:
+    conda install -c conda-forge tesseract tessdata-spa   # Spanish example
+
+
+Step 3 — Install ocrmypdf via pip
+----------------------------------
+    pip install ocrmypdf
+
+
+Step 4 — Run the app
+---------------------
+    python bulk_ocr.py
+
+Tkinter is included with Python by default — no extra install needed.
+
+
+Troubleshooting
+---------------
+- If you see "TesseractNotFoundError", make sure your conda environment
+  is activated before running the script (conda activate pdfocr).
+
+- If conda can't find the package, try:
+    conda install -c conda-forge --override-channels tesseract
+
+- To verify Tesseract is visible to Python:
+    python -c "import pytesseract; print(pytesseract.get_tesseract_version())"
+  (requires: pip install pytesseract)
+
+- ocrmypdf logs go to stderr by default. If a file fails silently,
+  run the script from the terminal to see error output.
+
+
+Notes
+-----
+- The script uses skip_text=True, so pages that already have a searchable
+  text layer are skipped. Safe to re-run on a folder.
+- The overwrite option replaces the original file in-place.
+  Back up files first if unsure.
